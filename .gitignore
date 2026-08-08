@@ -1,0 +1,28 @@
+# ── 依赖与构建产物 ────────────────────────
+node_modules/
+dist/
+venv/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+
+# ── 本地数据与隐私（不上传）────────────────
+backend/uploads/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# ── 文档与题库文件（只保留根目录 README.md）─
+*.md
+!/README.md
+*.docx
+*.pdf
+*.xlsx
+
+# ── 系统与本地工具 ────────────────────────
+.DS_Store
+.codex/
+.agents/
+.claude/

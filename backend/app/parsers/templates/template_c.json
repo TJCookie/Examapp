@@ -1,0 +1,24 @@
+{
+  "name": "XLSX 列映射型",
+  "version": "1.0",
+  "description": "适用于 Excel 表格格式题库：第一行为标题行，后续每行一道题。自动识别列头并映射字段。",
+  "column_mapping": {
+    "type": ["题型", "题目类型", "类型", "type"],
+    "stem": ["题干", "题目", "题目内容", "stem", "question"],
+    "answer": ["答案", "正确答案", "参考答案", "answer"],
+    "options": ["选项A", "选项B", "选项C", "选项D", "选项E", "选项F", "选项G", "选项H", "A", "B", "C", "D", "E", "F", "G", "H"],
+    "explanation": ["解析", "详解", "解析说明", "explanation"]
+  },
+  "header_row": 1,
+  "skip_empty_rows": true,
+  "type_inference": {
+    "单选题": "single_choice",
+    "单项选择题": "single_choice",
+    "单选题 ": "single_choice",
+    "多选题": "multi_choice",
+    "多项选择题": "multi_choice",
+    "判断题": "true_false",
+    "填空题": "fill_blank",
+    "简答题": "short_answer"
+  }
+}

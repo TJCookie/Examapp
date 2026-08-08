@@ -1,0 +1,27 @@
+{
+  "name": "表格型",
+  "version": "1.0",
+  "description": "适用于以表格组织的题库：每行一道题，列依次为题号、题干、选项A-D、答案、解析",
+  "question_patterns": {
+    "type_markers": [],
+    "question_number_regex": "^\\d+",
+    "option_regex": "",
+    "answer_keywords": [],
+    "explanation_keywords": [],
+    "column_mapping": {
+      "题号": "number",
+      "序号": "number",
+      "题干": "stem",
+      "题目": "stem",
+      "选项A": "option_a",
+      "选项B": "option_b",
+      "选项C": "option_c",
+      "选项D": "option_d",
+      "答案": "answer",
+      "正确答案": "answer",
+      "参考答案": "answer",
+      "解析": "explanation",
+      "详解": "explanation"
+    }
+  }
+}

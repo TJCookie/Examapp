@@ -11,7 +11,12 @@ settingsStore.init()
 </script>
 
 <template>
-  <router-view />
+  <!-- 页面切换过场动画：所有路由跳转统一生效 -->
+  <router-view v-slot="{ Component }">
+    <transition name="page" mode="out-in">
+      <component :is="Component" />
+    </transition>
+  </router-view>
 </template>
 
 <style>

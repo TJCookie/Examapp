@@ -105,6 +105,35 @@ body {
   border-radius: 980px;          /* 苹果胶囊按钮 */
   font-weight: 400;
   letter-spacing: -0.01em;
+  /* 切换动画：颜色/背景/边框渐变过渡，避免生硬跳变 */
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* 悬停：轻微浮起 + 柔和阴影（文字/链接按钮除外） */
+.el-button:not(.is-text):not(.is-link):not(.is-disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* 按下：轻微回弹，提供按压手感 */
+.el-button:not(.is-text):not(.is-link):not(.is-disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 文字/链接按钮：仅颜色与透明度渐变，不浮动 */
+.el-button.is-text,
+.el-button.is-link {
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .el-button--primary {
@@ -335,4 +364,45 @@ html[data-theme='dark'] .el-button--primary {
   --el-button-hover-border-color: #4FA8FF;
   --el-button-active-bg-color: #0071E3;
   --el-button-active-border-color: #0071E3;
+}
+
+/* 夜间模式下悬停阴影加深，保证按钮层次感 */
+html[data-theme='dark'] .el-button:not(.is-text):not(.is-link):not(.is-disabled):hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   页面切换过场动画（淡入淡出 + 轻微位移，柔和不生硬）
+   ═══════════════════════════════════════════════════════════ */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.26s ease,
+    transform 0.26s ease;
+}
+
+/* 新页面从下方轻微上移淡入 */
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* 旧页面向上方轻微移动淡出 */
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* 用户偏好减少动效时，跳过页面过场动画 */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 1;
+    transform: none;
+  }
 }

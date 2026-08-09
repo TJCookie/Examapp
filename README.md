@@ -96,45 +96,198 @@ examapp/
 
 ## 启动方式
 
-### 环境要求
+> 下面是**零基础详细教程**，照着一步步操作即可。会编程的可以直接跳到文末的[快速版](#给有经验者的快速版)。
 
-- Python ≥ 3.11
-- Node.js ≥ 18
-- macOS / Windows / Linux 均可
-- （可选）[Tesseract OCR](https://github.com/tesseract-ocr/tesseract) 与中文语言包 `chi_sim`，用于 PDF 文本层乱码时的增强识别；未安装时此类 PDF 会解析失败或回退
+### 第一步：安装软件（只需要安装一次）
 
-### 开发环境（前后端分离）
+项目需要两个软件：**Python**（后端运行环境）和 **Node.js**（前端运行环境）。
+
+**1. 安装 Python（版本 ≥ 3.11）**
+
+- 打开官网 <https://www.python.org/downloads/>，点击黄色按钮下载最新版；
+- **Windows 用户**：运行安装包时，**务必勾选最下方的 "Add Python to PATH"**，再点 Install Now；
+- macOS 用户也可以用命令安装：`brew install python@3.12`；
+- 安装完成后，打开终端（macOS 的"终端"或 Windows 的 PowerShell），输入下面命令检查是否成功：
+
+  ```bash
+  # macOS / Linux
+  python3 --version
+
+  # Windows（两个命令哪个能出结果就用哪个）
+  py --version
+  python --version
+  ```
+
+  能看到 `Python 3.11.x` 或更高的版本号即安装成功。
+
+**2. 安装 Node.js（版本 ≥ 18）**
+
+- 打开官网 <https://nodejs.org/>，下载 **LTS（长期支持版）**，一路"下一步"安装即可；
+- 安装完成后在终端输入下面命令验证：
+
+  ```bash
+  node -v
+  npm -v
+  ```
+
+  能看到两个版本号即安装成功。
+
+**3. （推荐，可选）安装 PDF 识别组件 Tesseract**
+
+只有需要解析"文字乱码的 PDF"时才用得上；不装也能正常使用 Word/Excel 题库：
 
 ```bash
-# 1. 启动后端（端口 8000）
+# macOS
+brew install tesseract tesseract-lang
+
+# Windows：到 https://github.com/UB-Mannheim/tesseract/wiki 下载安装包，
+# 安装时在 Additional language data 里勾选 Chinese（Simplified）
+
+# Linux (Debian/Ubuntu)
+sudo apt install tesseract-ocr tesseract-ocr-chi-sim
+```
+
+### 第二步：打开两个终端窗口，进入项目文件夹
+
+启动项目需要**两个终端窗口**（一个跑后端、一个跑前端），先都进入项目文件夹：
+
+```bash
+cd /Users/Zhuanz/Documents/examapp
+```
+
+> 如果你把项目放在别的路径，就把上面的路径换成你实际的路径。输入 `cd` 后回车，没有任何提示就是成功。
+
+### 第三步：启动后端（在第一个终端窗口）
+
+在**第一个终端窗口**中，按顺序执行以下命令（`#` 开头的是说明，不用输入）：
+
+```bash
+# 1. 进入后端目录
 cd backend
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# 2. 创建 Python 虚拟环境（第一次运行才需要）
+# macOS / Linux 用：
+python3 -m venv venv
+# Windows 用：
+py -m venv venv
+
+# 3. 激活虚拟环境
+# macOS / Linux：
+source venv/bin/activate
+# Windows：
+venv\Scripts\activate
+
+# 激活成功后，命令行最前面会出现 (venv) 字样
+
+# 4. 安装后端依赖（第一次运行才需要，可能要等几分钟）
 pip install -r requirements.txt
-alembic upgrade head            # 初始化/升级数据库
+
+# 5. 初始化数据库（第一次运行才需要）
+alembic upgrade head
+
+# 6. 启动后端服务
+uvicorn app.main:app --reload --port 8000
+```
+
+当终端出现下面这行时，说明后端启动成功：
+
+```text
+Uvicorn running on http://127.0.0.1:8000
+```
+
+> ⚠️ **这个窗口不要关闭**，让它一直开着；停止服务时按 `Ctrl + C`。
+
+> 💡 如果第 4 步下载太慢或超时，可以用国内镜像：
+> `pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple`
+
+### 第四步：启动前端（在第二个终端窗口）
+
+新开一个终端窗口（原有的终端窗口不要动），执行：
+
+```bash
+# 1. 进入项目文件夹
+cd /Users/Zhuanz/Documents/examapp
+
+# 2. 进入前端目录
+cd frontend
+
+# 3. 安装前端依赖（第一次运行才需要，可能要等几分钟）
+npm install
+
+# 4. 启动前端开发服务器
+npm run dev
+```
+
+当终端出现下面这行时，说明前端启动成功：
+
+```text
+Local: http://localhost:5173/
+```
+
+> 💡 如果 `npm install` 下载太慢，可以先执行 `npm config set registry https://registry.npmmirror.com` 再重新安装。
+
+### 第五步：打开浏览器使用
+
+打开浏览器（Chrome / Edge / Firefox），在地址栏输入：
+
+```text
+http://localhost:5173
+```
+
+进入页面后：**注册账号 → 登录 → 上传题库 → 开始刷题**。
+
+### 如何停止项目
+
+分别在两个终端窗口按 `Ctrl + C` 即可。
+
+### 启动失败排查（常见问题）
+
+| 现象 | 解决方法 |
+|---|---|
+| 提示 `python 不是内部或外部命令`（Windows） | 改用 `py` 命令；或重装 Python 并勾选 "Add Python to PATH" |
+| 提示 `pip` 下载超时/很慢 | 使用国内镜像（见上文第 3 步说明） |
+| 提示 `ModuleNotFoundError` | 确认命令行前面有 `(venv)`，然后重新执行 `pip install -r requirements.txt` |
+| 前端提示 `npm ERR!` | 删除 `frontend/node_modules` 文件夹和 `frontend/package-lock.json`，重新 `npm install` |
+| 端口被占用（提示 address already in use） | 换端口启动：`uvicorn app.main:app --port 8001`（此时前端代理目标也需同步修改） |
+| 浏览器能打开页面但按钮没反应 | 检查后端终端是否还显示 `Uvicorn running`，后端崩了前端就无法请求数据 |
+| PDF 解析提示 OCR 相关错误 | 安装 Tesseract（见第一步第 3 条），或改用 Word/Excel 题库 |
+
+---
+
+### 给有经验者的快速版
+
+```bash
+# 后端（终端 1）
+cd backend
+python3 -m venv venv && source venv/bin/activate   # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+alembic upgrade head
 uvicorn app.main:app --reload --port 8000
 
-# 2. 启动前端（端口 5173，/api 已代理到 8000）
+# 前端（终端 2）
 cd frontend
 npm install
 npm run dev
 ```
 
-浏览器打开 <http://localhost:5173>，注册账号后即可使用。
+浏览器打开 <http://localhost:5173>。
 
-### 生产环境（单端口部署）
+### 生产环境（可选，单端口部署）
+
+日常使用推荐上面的开发环境；如果想让应用只用一个端口对外提供服务：
 
 ```bash
-# 构建前端
-cd frontend && npm run build    # 产出 frontend/dist/
+# 1. 构建前端（会生成 frontend/dist/ 文件夹）
+cd frontend
+npm run build
 
-# 启动后端（FastAPI 自动托管前端静态文件）
-cd backend
-source venv/bin/activate
+# 2. 启动后端（FastAPI 会自动托管构建好的前端页面）
+cd ../backend
+source venv/bin/activate        # Windows: venv\Scripts\activate
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-浏览器打开 <http://localhost:8000> 即为完整应用，对外只暴露一个端口。
+浏览器打开 <http://localhost:8000> 即为完整应用，对外只暴露 8000 一个端口。
 
 ---
 
